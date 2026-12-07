@@ -5,7 +5,7 @@ import json, os, html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "9"  # cache-bust: bump on every CSS/JS change
+V = "10"  # cache-bust: bump on every CSS/JS change
 LANGS = ["en", "zh", "sc"]
 PREFIX = {"en": "", "zh": "zh/", "sc": "sc/"}
 HTML_LANG = {"en": "en-GB", "zh": "zh-Hant-HK", "sc": "zh-Hans"}
@@ -206,9 +206,8 @@ def head(page, title, desc, root, extra=""):
 <div class="concept">
   <div class="wrap concept__in">
     <span class="concept__tag">Concept / 概念</span>
-    <span>{L("Redesign concept. Not the official Medlock Solicitors website.", "重新設計概念，並非 Medlock Solicitors 官方網站。", "重新设计概念，并非 Medlock Solicitors 官方网站。")}
-    <a href="{OFFICIAL}">{L("Visit the real site", "瀏覽官方網站", "浏览官方网站")}</a></span>
-    <a class="concept__by" href="{UXC}">Designed by UX CIRCLES ↗</a>
+    <span lang="en">Redesign concept. Not the <a href="{OFFICIAL}">official Medlock Solicitors website</a>.</span>
+    <a class="concept__by" lang="en" href="{UXC}">Designed by UX CIRCLES ↗</a>
   </div>
 </div>'''
 
