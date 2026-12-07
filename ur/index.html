@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Medlock Solicitors، مانچسٹر اور شیفیلڈ (تصوراتی ڈیزائن)</title>
+<meta name="description" content="تصوراتی ری ڈیزائن: Medlock Solicitors کی شائع شدہ فیس بطور کیلکولیٹر، چھ قانونی شعبے اور دو دفاتر۔">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="alternate" hreflang="en-GB" href="https://uxcircles.github.io/medlocksolicitors/"><link rel="alternate" hreflang="zh-Hant-HK" href="https://uxcircles.github.io/medlocksolicitors/zh/"><link rel="alternate" hreflang="zh-Hans" href="https://uxcircles.github.io/medlocksolicitors/sc/"><link rel="alternate" hreflang="ur" href="https://uxcircles.github.io/medlocksolicitors/ur/"><link rel="alternate" hreflang="pa" href="https://uxcircles.github.io/medlocksolicitors/pa/">
+<link rel="preload" href="../assets/fonts/redhatdisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/redhattext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=13">
+<link rel="stylesheet" href="../assets/fonts/script-ur.css?v=13">
+</head>
+<body class="lang-ur">
+<a class="skip" href="#main">مواد پر جائیں</a>
+<div class="concept">
+  <div class="wrap concept__in">
+    <span class="concept__tag">Concept / 概念</span>
+    <span class="concept__txt" lang="en" dir="ltr"><span class="c-long">Redesign concept. </span>Not the <a href="https://www.medlocklaw.co.uk/">official<span class="c-long"> Medlock Solicitors</span> website</a>.</span>
+    <a class="concept__by" lang="en" dir="ltr" href="https://ux-circles.com/professionals"><span class="c-long">Designed by </span>UX CIRCLES ↗</a>
+  </div>
+</div>
+<header class="hdr" id="top">
+  <div class="wrap hdr__in">
+    <a class="brand" href="../ur/" aria-label="Medlock Solicitors, ہوم پیج">
+      <img src="../assets/img/logo.png" alt="Medlock Solicitors" width="200" height="60">
+      
+    </a>
+    <nav class="nav" id="nav" aria-label="مرکزی">
+      <a href="../ur/fees.html">فیس</a><a href="../ur/#areas">قانونی شعبے</a><a href="../ur/#team">ٹیم</a><a href="../ur/#offices">دفاتر</a><a href="../ur/#contact">رابطہ</a>
+      <nav class="langs" aria-label="Language"><a href="../" hreflang="en-GB" lang="en-GB" title="English">EN</a><a href="../zh/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="../sc/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a><a href="../ur/" hreflang="ur" lang="ur" aria-current="true" title="اردو">اردو</a><a href="../pa/" hreflang="pa" lang="pa" title="ਪੰਜਾਬੀ">ਪੰਜਾਬੀ</a></nav>
+    </nav>
+    <a class="hdr__call" href="tel:+441615051878"><span class="hdr__call-l">مانچسٹر</span> <bdi dir="ltr">(0161) 505 1878</bdi></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">مینو</span></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <svg class="hero__ribbon" viewBox="0 0 600 600" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path d="M640 -40 L420 180 C380 220 430 270 470 230 L560 140 C600 100 650 150 610 190 L330 470 C290 510 340 560 380 520 L470 430" stroke="var(--cyan)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  <div class="wrap">
+    <h1 class="hero__h">کال کرنے سے پہلے ہماری فیس دیکھیں</h1>
+    <p class="hero__sub">Medlock Solicitors اپنی فیس شائع کرتا ہے۔ جائیداد کی خریداری یا ویزا کی درخواست کی قانونی فیس یہاں معلوم کریں، پھر مانچسٹر یا شیفیلڈ میں ہماری کثیر لسانی ٹیم سے بات کریں۔</p>
+    <div class="tool" id="tool">
+  <div class="tool__tabs" role="tablist" aria-label="فیس کیلکولیٹر">
+    <button role="tab" id="t-conv" aria-controls="p-conv" aria-selected="true">جائیداد کی خرید یا فروخت</button>
+    <button role="tab" id="t-imm" aria-controls="p-imm" aria-selected="false" tabindex="-1">ویزا یا امیگریشن کی درخواست</button>
+  </div>
+  <form class="tool__panel" id="p-conv" role="tabpanel" aria-labelledby="t-conv" novalidate>
+    <div class="tool__fields">
+      <fieldset class="seg">
+        <legend>میں</legend>
+        <label><input type="radio" name="side" value="buy" checked><span>خرید</span></label>
+        <label><input type="radio" name="side" value="sell"><span>فروخت</span></label>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>جائیداد</legend>
+        <label><input type="radio" name="kind" value="res" checked><span>رہائشی</span></label>
+        <label><input type="radio" name="kind" value="com"><span>تجارتی</span></label>
+      </fieldset>
+      <label class="field field--price"><span>قیمت</span>
+        <span class="money"><span aria-hidden="true">£</span><input id="price" name="price" inputmode="numeric" autocomplete="off" placeholder="250,000" aria-describedby="price-hint"></span>
+        <small id="price-hint">اسٹامپ ڈیوٹی صرف انگلینڈ کے لیے</small>
+      </label>
+      <div class="checks">
+        <label class="chk res-only"><input type="checkbox" name="lease"> لیز ہولڈ</label>
+        <label class="chk buy-res"><input type="checkbox" name="newbuild"> نئی تعمیر</label>
+        <label class="field field--sel buy-res"><span class="sr">خریدار</span>
+          <select name="buyer">
+            <option value="std">میرا واحد گھر</option>
+            <option value="ftb">پہلی بار خریدار</option>
+            <option value="add">اضافی جائیداد یا کرائے کے لیے خریداری</option>
+          </select></label>
+        <label class="chk buy-only"><input type="checkbox" name="nonres"> برطانیہ کا رہائشی نہیں</label>
+      </div>
+    </div>
+    <div class="tool__out" aria-live="polite">
+      <div class="out__row out__big"><span>ہماری قانونی فیس، شروع</span><output id="o-fee" class="num">–</output></div>
+      <p class="out__note" id="o-note">فیس دیکھنے کے لیے قیمت درج کریں</p>
+      <div class="out__row"><span>20% VAT سمیت قانونی فیس</span><output id="o-total" class="num">–</output></div>
+      <div class="out__row"><span id="o-sdlt-l">اسٹامپ ڈیوٹی لینڈ ٹیکس (اندازہ)</span><output id="o-sdlt" class="num">–</output></div>
+      <a class="btn btn--line" id="o-ask" href="#contact">یہ قیمت مانگیں →</a>
+    </div>
+  </form>
+  <form class="tool__panel" id="p-imm" role="tabpanel" aria-labelledby="t-imm" hidden novalidate>
+    <div class="tool__fields">
+      <label class="field field--sel field--wide"><span>درخواست</span>
+        <select id="imm"><option value="">درخواست کی قسم منتخب کریں</option><optgroup label="پارٹنر اور خاندان"><option value="1000">شریکِ حیات، منگیتر، غیر شادی شدہ یا سول پارٹنر ویزا</option><option value="1000">پارٹنر کے طور پر مزید قیام (FLR(M))</option><option value="1000">خاندانی یا نجی زندگی کی بنیاد پر مزید قیام (FLR(FP))</option><option value="1000">زیرِ کفالت بچے کا ویزا</option><option value="2000">بالغ زیرِ کفالت رشتہ دار کا ویزا</option><option value="1000">پارٹنر کے طور پر مستقل رہائش</option></optgroup><optgroup label="مستقل رہائش اور شہریت"><option value="1000">طویل قیام کی بنیاد پر مستقل رہائش</option><option value="1000">دیگر مستقل رہائش (SET(O))</option><option value="1000">پناہ گزین یا انسانی تحفظ کی بنیاد پر مستقل رہائش</option><option value="1000">گھریلو تشدد کی بنیاد پر مستقل رہائش</option><option value="1000">EU سیٹلمنٹ اسکیم، سیٹلڈ اسٹیٹس</option><option value="500">EU سیٹلمنٹ اسکیم، پری سیٹلڈ اسٹیٹس</option><option value="1000">EU سیٹلمنٹ اسکیم فیملی پرمٹ</option><option value="1000">شہریت (AN، MN1 اور دیگر فارم)</option><option value="500">نو ٹائم لمٹ یا شرائط کی منتقلی</option><option value="200">سفری دستاویز</option><option value="1000">واپس آنے والے رہائشی کا ویزا</option></optgroup><optgroup label="دیگر قیام اور ملاقاتیں"><option value="1000">انسانی حقوق کی بنیاد پر مزید قیام (FLR(HRO))</option><option value="1000">پناہ مسترد ہونے کے بعد مزید قیام (FLR(DL))</option><option value="1000">دیگر راستوں سے مزید قیام (FLR(IR))</option><option value="800">مختصر مدتی وزٹ ویزا</option><option value="1000">طویل مدتی وزٹ ویزا</option></optgroup><optgroup label="پناہ اور اپیلیں"><option value="1000">پناہ کی ابتدائی درخواست</option><option value="500">اضافی گزارشات</option><option value="200">درخواست کی پیروی</option><option value="2500">فرسٹ ٹیئر ٹریبونل میں اپیل</option></optgroup></select></label>
+      <p class="tool__small">ہماری فیس میں امیگریشن قوانین پر مشورہ، آپ کے ثبوتوں کی جانچ، درخواست کی تیاری اور جمع کرانا، اور نتیجے پر مشورہ شامل ہے۔</p>
+    </div>
+    <div class="tool__out" aria-live="polite">
+      <div class="out__row out__big"><span>ہماری قانونی فیس، شروع</span><output id="i-fee" class="num">–</output></div>
+      <p class="out__note" id="i-note">فیس دیکھنے کے لیے درخواست کی قسم منتخب کریں</p>
+      <div class="out__row"><span>20% VAT سمیت قانونی فیس</span><output id="i-total" class="num">–</output></div>
+      <p class="out__note">ہوم آفس فیس اور امیگریشن ہیلتھ سرچارج الگ ہیں: <a href="https://www.gov.uk/government/publications/visa-regulations-revised-table">GOV.UK</a></p>
+      <a class="btn btn--line" id="i-ask" href="#contact">یہ قیمت مانگیں →</a>
+    </div>
+  </form>
+  <p class="tool__foot">یہ Medlock Solicitors کی شائع شدہ ابتدائی فیس ہے۔ لینڈ رجسٹری، سرچز اور ہوم آفس کی فیس جیسے اخراجات الگ ہیں۔ اسٹامپ ڈیوٹی انگلینڈ کا صرف اندازہ ہے (1 اپریل 2025 کی شرحیں)، قانونی مشورہ نہیں؛ اسے
+     <a href="https://www.tax.service.gov.uk/calculate-stamp-duty-land-tax/">HMRC کے کیلکولیٹر</a> پر ضرور چیک کریں۔</p>
+  <script type="application/json" id="i18n">{"from": "سے شروع", "vat": "VAT", "legal": "ہماری قانونی فیس، شروع", "total": "VAT سمیت قانونی فیس", "sdlt": "اسٹامپ ڈیوٹی لینڈ ٹیکس (اندازہ)", "nosdlt": "فروخت پر اسٹامپ ڈیوٹی نہیں", "extra_lease": "£150 لیز ہولڈ اضافی فیس شامل", "extra_new": "£200 نئی تعمیر کی اضافی فیس شامل", "pct": "قیمت کا 0.5%", "enter": "فیس دیکھنے کے لیے قیمت درج کریں", "pick": "فیس دیکھنے کے لیے درخواست کی قسم منتخب کریں", "homeoffice": "ہوم آفس فیس اور امیگریشن ہیلتھ سرچارج الگ ہیں", "ask": "یہ قیمت مانگیں", "q_conv": "کنوینسنگ کی قیمت", "q_imm": "امیگریشن کی قیمت"}</script>
+</div>
+    <div class="hero__calls">
+      <a href="tel:+441615051878"><span>مانچسٹر</span><b class="num"><bdi dir="ltr">(0161) 505 1878</bdi></b></a>
+      <a href="tel:+441143035478"><span>شیفیلڈ</span><b class="num"><bdi dir="ltr">(0114) 303 5478</bdi></b></a>
+      <a href="mailto:info@medlocklaw.co.uk"><span>ای میل</span><b><bdi dir="ltr">info@medlocklaw.co.uk</bdi></b></a>
+    </div>
+  </div>
+</section>
+<div class="bend" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 44 H560 L600 16 L640 44 H1200" stroke="var(--cyan)" stroke-width="6" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+<section class="sec" id="areas">
+  <div class="wrap">
+    <h2 class="sec__h">قانون کے چھ شعبے، ایک ہی دروازے پر</h2>
+    <p class="sec__lead">افراد اور کاروبار کے روزمرہ قانونی مسائل: گھر خریدنا ہو، ویزا کی درخواست ہو، چوٹ کا دعویٰ ہو یا خاندانی مشورہ۔</p>
+    <div class="areas"><article class="area" id="area-residential">
+      <span class="area__n num">01</span>
+      <h3>رہائشی جائیداد</h3>
+      <p>خاندانی گھر، پہلا فلیٹ یا دکان خریدنا ہو: ہم آپ کے بروکر، اسٹیٹ ایجنٹ اور قرض دہندہ سے رابطہ رکھتے ہیں تاکہ کنوینسنگ آسان رہے۔</p>
+      <ul><li>رہائشی کنوینسنگ</li><li>فری ہولڈ اور لیز ہولڈ کی خریداری</li><li>مالک مکان اور کرایہ دار</li><li>جائیداد کے مقدمات</li></ul>
+    </article><article class="area" id="area-commercial">
+      <span class="area__n num">02</span>
+      <h3>تجارتی جائیداد</h3>
+      <p>کاروباری کلائنٹس کے لیے تجارتی جائیداد کا ماہرانہ کام، بشمول لیز ہولڈ انفرنچائزمنٹ اور لیز میں توسیع۔</p>
+      <ul><li>کاروباری لیز</li><li>منتقلی کا لائسنس</li><li>کرایہ ڈپازٹ ڈیڈز</li><li>جائیداد کی ترقی</li></ul>
+    </article><article class="area" id="area-immigration">
+      <span class="area__n num">03</span>
+      <h3>امیگریشن</h3>
+      <p>خاندان کے کسی فرد کو ملاقات کے لیے بلانا ہو یا اپنے شریکِ حیات کو اپنے پاس بلانا، ہماری کثیر لسانی ٹیم درخواست کے ہر مرحلے میں آپ کی رہنمائی کرتی ہے۔</p>
+      <ul><li>شریکِ حیات اور خاندانی ویزے</li><li>مستقل رہائش اور شہریت</li><li>وزٹ ویزے</li><li>پناہ اور انسانی حقوق</li></ul>
+    </article><article class="area" id="area-family">
+      <span class="area__n num">04</span>
+      <h3>خاندانی قانون</h3>
+      <p>بچوں، طلاق اور مالی علیحدگی کے معاملات، دوستانہ انداز میں، آپ کے کیس کے لیے سب سے موزوں اور مؤثر طریقے سے۔</p>
+      <ul><li>طلاق اور سول پارٹنرشپ کا خاتمہ</li><li>مالی معاملات</li><li>بچوں سے متعلق انتظامات</li><li>شادی سے پہلے اور ساتھ رہنے کے معاہدے</li></ul>
+    </article><article class="area" id="area-injury">
+      <span class="area__n num">05</span>
+      <h3>ذاتی چوٹ</h3>
+      <p>سڑک کے حادثات، کام پر حادثات، پھسلنا اور ٹھوکر لگنا: اگر غلطی آپ کی نہیں تھی تو ہم آپ کے پورے حقدار معاوضے کے لیے کیس تیار کرتے ہیں۔</p>
+      <ul><li>سڑک کے حادثات</li><li>کام کی جگہ پر حادثات</li><li>پھسلنا اور ٹھوکر لگنا</li><li>جرائم سے ہونے والی چوٹیں</li></ul>
+    </article><article class="area" id="area-business">
+      <span class="area__n num">06</span>
+      <h3>کاروباری قانون</h3>
+      <p>کاروبار سے کاروبار اور صارفین کی شرائط کے تجارتی معاہدے، روزمرہ تجارت کے لیے واضح طور پر تیار اور سمجھائے جاتے ہیں۔</p>
+      <ul><li>کمپنی کی تشکیل اور شیئر ہولڈرز کے معاہدے</li><li>فرنچائزنگ اور تقسیم</li><li>کاروبار کی فروخت اور اثاثوں کی منتقلی</li><li>دانشورانہ املاک کی منتقلی</li></ul>
+    </article></div>
+  </div>
+</section>
+<div class="bend" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 44 H560 L600 16 L640 44 H1200" stroke="var(--cyan)" stroke-width="6" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+<section class="sec" id="team">
+  <div class="wrap">
+    <h2 class="sec__h">آپ کا کیس کون سنبھالے گا</h2>
+    <p class="sec__lead">ہماری ٹیم نے برطانیہ کے ساتھ ساتھ جنوب مشرقی اور مشرقی ایشیا کی ابھرتی منڈیوں میں قانونی تجربہ حاصل کیا ہے۔</p>
+    <ul class="people"><li class="person">
+      <img src="../assets/img/ish.webp" alt="Ishthaiq Ahmed" width="240" height="290" loading="lazy">
+      <h3 lang="en">Ishthaiq Ahmed</h3>
+      <p class="person__role">پارٹنر اور سالیسیٹر</p>
+      <p>تجارتی مقدمات، دانشورانہ املاک، ذاتی چوٹ</p>
+      
+    </li><li class="person">
+      <img src="../assets/img/mia2.webp" alt="Xuelian (Mia) Li" width="240" height="290" loading="lazy">
+      <h3 lang="en">Xuelian (Mia) Li</h3>
+      <p class="person__role">پارٹنر اور سالیسیٹر</p>
+      <p>خاندانی قانون، وصیت اور پروبیٹ، امیگریشن</p>
+      <p class="person__note">2012 میں چین کا قومی عدالتی امتحان پاس کیا؛ 2019 سے پارٹنر</p>
+    </li><li class="person">
+      <img src="../assets/img/singh.webp" alt="Gurpreet Singh" width="240" height="290" loading="lazy">
+      <h3 lang="en">Gurpreet Singh</h3>
+      <p class="person__role">پارٹنر اور سالیسیٹر</p>
+      <p>تجارتی کنوینسنگ، امیگریشن</p>
+      
+    </li><li class="person">
+      <img src="../assets/img/stephen.webp" alt="Stephen Chung" width="240" height="290" loading="lazy">
+      <h3 lang="en">Stephen Chung</h3>
+      <p class="person__role">سینئر کنسلٹنٹ سالیسیٹر</p>
+      <p>کنوینسنگ، مالک مکان اور کرایہ دار، امیگریشن اور اپیلیں، وصیت اور پروبیٹ</p>
+      <p class="person__note">1982 میں سالیسیٹر بنے، 1985 سے پریکٹس؛ مینڈرن اور کینٹونیز روانی سے بولتے ہیں</p>
+    </li></ul>
+    <ul class="roster"><li><span lang="en">Warren Ho</span><span>ڈائریکٹر اور سالیسیٹر</span><span>خاندانی قانون، ذاتی چوٹ</span></li><li><span lang="en">Kenny Chin</span><span>کنسلٹنٹ</span><span>تجارتی اور جائیداد کا قانون</span></li><li><span lang="en">Aaron Marsden</span><span>سینئر کنسلٹنٹ</span><span>امیگریشن</span></li><li><span lang="en">Rachel Kan</span><span>سینئر کنسلٹنٹ</span><span>تجارتی اور رہائشی کنوینسنگ</span></li><li><span lang="en">Jeanie Hiew</span><span>سالیسیٹر</span><span>تجارتی اور رہائشی کنوینسنگ</span></li><li><span lang="en">Zaynab Nazir</span><span>سالیسیٹر</span><span>خاندانی قانون، امیگریشن</span></li><li><span lang="en">Iram Fiaz</span><span>سالیسیٹر</span><span>دیوانی مقدمات، کنوینسنگ</span></li><li><span lang="en">Xing Yin Chai</span><span>سالیسیٹر</span><span>تجارتی اور رہائشی کنوینسنگ</span></li><li><span lang="en">Ibrahim Elsharda</span><span>سالیسیٹر</span><span>تجارتی اور رہائشی کنوینسنگ</span></li></ul>
+    <p class="roster__more">پیرالیگلز اور قانونی معاونین: <bdi lang="en" dir="ltr">Yu Deng, Kimberley Lau, Zain Asghar, Leanne Quah, Elene Tang Shining, Sylvie Xiong</bdi></p>
+  </div>
+</section>
+<div class="bend" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 44 H560 L600 16 L640 44 H1200" stroke="var(--cyan)" stroke-width="6" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+<section class="sec sec--wash" id="reviews">
+  <div class="wrap">
+    <h2 class="sec__h">کلائنٹس نے گوگل پر کیا لکھا</h2>
+    <p class="sec__lead">تبصرے اصل انگریزی متن میں شائع کیے گئے ہیں۔</p>
+    <div class="revs"><figure class="rev"><span class="rev__tag">کنوینسنگ</span><blockquote lang="en" dir="ltr">“I have recently bought a house and Rachel Kan was my Conveyancing Solicitor. Rachel guided me through the process and gave amazing advice on several points. I am amazed how quickly she managed to arrange everything, and we managed to complete in a number of weeks.”</blockquote>
+      <figcaption><span lang="en">Usman Riaz</span>, <time datetime="2020-09-14">14/09/2020</time></figcaption></figure><figure class="rev"><span class="rev__tag">امیگریشن</span><blockquote lang="en" dir="ltr">“Very good. We have instructed Ms Li for around 10 years regarding my immigration matters and property matters. Especially my sons case, she applied status for him several days before he turn to 18. Very greatful.”</blockquote>
+      <figcaption><span lang="en">Feng Ni</span>, <time datetime="2024-07-29">29/07/2024</time></figcaption></figure><figure class="rev"><span class="rev__tag">کنوینسنگ</span><blockquote lang="en" dir="ltr">“Racheal was so helpful throughout my case. Highly recommended. Also, she is a cantonese speaker which helps me to understand everything a lot.”</blockquote>
+      <figcaption><span lang="en">Norika Shiu</span>, <time datetime="2024-04-16">16/04/2024</time></figcaption></figure><figure class="rev"><span class="rev__tag">امیگریشن</span><blockquote lang="en" dir="ltr">“My wife and I can&#x27;t thank Mr Aaron Marsden enough for the professional manner in which he handled my wife&#x27;s FLR visa application. Aaron made the application process super easy for us from start to finish, explaining every step involved in detail and guiding us to a successful outcome.”</blockquote>
+      <figcaption><span lang="en">Keith Williams</span>, <time datetime="2022-07-12">12/07/2022</time></figcaption></figure><figure class="rev"><span class="rev__tag">کاروبار</span><blockquote lang="en" dir="ltr">“The solicitor Mr Ishthaiq Ahmed has advised us on numerous matters and the advice has always been for our benefit. We would definitely recommended the services of this law firm especially Mr Ahmed.”</blockquote>
+      <figcaption><span lang="en">Ego Shoes</span>, <time datetime="2020-09-14">14/09/2020</time></figcaption></figure><figure class="rev"><span class="rev__tag">امیگریشن</span><blockquote lang="en" dir="ltr">“Mr Singh dealt with our family immigration matter and he was great. Would highly recommend the firm. Very effective and responsive to any queries we had.”</blockquote>
+      <figcaption><span lang="en">Sally So</span>, <time datetime="2020-09-08">08/09/2020</time></figcaption></figure></div>
+    <p class="revs__src"><a href="https://www.google.com/maps/place/Medlock+Solicitors/@53.484996,-2.2342569,17z/data=!4m7!3m6!1s0x0:0x665869a6dcf3b9ec!8m2!3d53.484996!4d-2.2320682!9m1!1b1?hl=en-GB">تمام تبصرے گوگل میپس پر پڑھیں ↗</a></p>
+  </div>
+</section>
+<section class="sec" id="offices">
+  <div class="wrap">
+    <h2 class="sec__h">اولڈہم روڈ، مانچسٹر اور دی فورج، شیفیلڈ</h2>
+    <div class="offices">
+      <div class="offices__cards">
+        <button class="office" type="button" data-office="manchester" aria-pressed="true">
+          <span class="office__city">مانچسٹر</span>
+          <span class="office__addr"><bdi dir="ltr">3-6 Oldham Road, Ancoats</bdi><br><bdi dir="ltr">Manchester M4 5DB</bdi></span>
+          <ul class="walk"><li><span class="walk__dot"></span><span lang="en">Shudehill</span><b class="num">9 منٹ</b></li><li><span class="walk__dot"></span><span lang="en">Manchester Victoria</span><b class="num">14 منٹ</b></li><li><span class="walk__dot"></span><span lang="en">Manchester Piccadilly</span><b class="num">15 منٹ</b></li></ul>
+        </button>
+        <svg class="offices__link" viewBox="0 0 600 600" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path d="M300 0 L300 120 C300 170 360 170 360 220 L360 260 C360 310 300 310 300 360 L300 600" stroke="var(--cyan)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <button class="office" type="button" data-office="sheffield" aria-pressed="false">
+          <span class="office__city">شیفیلڈ</span>
+          <span class="office__addr"><bdi dir="ltr">Unit 2, The Forge, Denby St</bdi><br><bdi dir="ltr">Highfield, Sheffield S2 4QH</bdi></span>
+          <ul class="walk"><li><span class="walk__dot"></span><span lang="en">Sheffield station</span><b class="num">20 منٹ</b></li></ul>
+        </button>
+        <p class="offices__tel"><a href="tel:+441615051878">مانچسٹر <span class="num"><bdi dir="ltr">(0161) 505 1878</bdi></span></a><a href="tel:+441143035478">شیفیلڈ <span class="num"><bdi dir="ltr">(0114) 303 5478</bdi></span></a></p>
+      </div>
+      <div class="map" id="map" role="region" aria-label="دونوں دفاتر اور پیدل راستوں کا نقشہ">
+        <img class="map__fallback" src="../assets/img/map-sketch.svg" alt="" width="800" height="600">
+      </div>
+    </div>
+    <p class="map__note">پیدل وقت OpenStreetMap روٹنگ سے۔ نقشہ © OpenStreetMap معاونین، OpenFreeMap۔</p>
+  </div>
+  <script type="application/json" id="map-data">{"offices":{"manchester":{"lng":-2.231869,"lat":53.485068,"label":"Medlock Solicitors، مانچسٹر"},"sheffield":{"lng":-1.476319,"lat":53.370623,"label":"Medlock Solicitors، شیفیلڈ"}},"routes":{"shudehill":{"office":"manchester","label":"Shudehill","min":9,"coords":[[-2.23918,53.48531],[-2.23886,53.485],[-2.23888,53.48499],[-2.23886,53.48497],[-2.23889,53.48496],[-2.23882,53.48491],[-2.23879,53.48488],[-2.23875,53.4849],[-2.23871,53.48492],[-2.23863,53.48496],[-2.2385,53.48503],[-2.23847,53.48505],[-2.23846,53.48506],[-2.23841,53.48509],[-2.23833,53.48513],[-2.2383,53.48514],[-2.23826,53.48516],[-2.2382,53.48519],[-2.23789,53.48535],[-2.23779,53.4854],[-2.23775,53.48542],[-2.23742,53.48559],[-2.2374,53.48558],[-2.23735,53.48555],[-2.23728,53.48551],[-2.23725,53.48549],[-2.23696,53.48564],[-2.23692,53.48566],[-2.23687,53.48568],[-2.23597,53.48608],[-2.23586,53.48609],[-2.23576,53.48607],[-2.23558,53.48599],[-2.23552,53.48596],[-2.23549,53.48595],[-2.23503,53.48572],[-2.23498,53.48571],[-2.23494,53.4857],[-2.23492,53.48569],[-2.23451,53.48549],[-2.23449,53.48548],[-2.23447,53.48547],[-2.23447,53.48546],[-2.234,53.48523],[-2.234,53.48522],[-2.23395,53.4852],[-2.23391,53.48518],[-2.23389,53.48517],[-2.23327,53.48487],[-2.23326,53.48486],[-2.23324,53.48485],[-2.2332,53.48483],[-2.23319,53.48483],[-2.23308,53.48477],[-2.23305,53.48479],[-2.23301,53.48481],[-2.23298,53.48484],[-2.23296,53.48485],[-2.23296,53.48488],[-2.23297,53.48489],[-2.23297,53.48492],[-2.23297,53.48494],[-2.23292,53.48495],[-2.23289,53.48502],[-2.23286,53.48505],[-2.23277,53.48512],[-2.23274,53.48511],[-2.2327,53.48509],[-2.23267,53.48507],[-2.23264,53.48506],[-2.23272,53.48502],[-2.2327,53.48501],[-2.23267,53.48499],[-2.23263,53.48496],[-2.2326,53.48495],[-2.23257,53.48492],[-2.23253,53.4849],[-2.23249,53.48487],[-2.23194,53.48512]]},"victoria":{"office":"manchester","label":"Manchester Victoria","min":14,"coords":[[-2.24239,53.48753],[-2.24246,53.48747],[-2.24241,53.48742],[-2.24233,53.48729],[-2.24237,53.48727],[-2.24231,53.48721],[-2.24228,53.48719],[-2.24226,53.48717],[-2.24197,53.48691],[-2.24189,53.48681],[-2.24172,53.48663],[-2.24165,53.48665],[-2.24163,53.48666],[-2.24162,53.48664],[-2.24168,53.48662],[-2.24183,53.48655],[-2.24173,53.48656],[-2.24166,53.48656],[-2.24164,53.48655],[-2.24162,53.48656],[-2.24158,53.48659],[-2.24151,53.48663],[-2.24147,53.48665],[-2.24139,53.4867],[-2.24134,53.48673],[-2.2413,53.48676],[-2.24122,53.48658],[-2.24116,53.48645],[-2.24113,53.48644],[-2.24109,53.48643],[-2.24103,53.48641],[-2.241,53.4864],[-2.24078,53.48673],[-2.24074,53.48674],[-2.23999,53.48649],[-2.23997,53.48648],[-2.23993,53.48647],[-2.23991,53.48649],[-2.23986,53.48651],[-2.23932,53.48634],[-2.23927,53.48632],[-2.23925,53.48632],[-2.23923,53.48633],[-2.23919,53.48631],[-2.23917,53.48631],[-2.23911,53.48629],[-2.2391,53.48629],[-2.2391,53.48628],[-2.23909,53.48627],[-2.2385,53.4861],[-2.23822,53.48601],[-2.23815,53.48598],[-2.23808,53.48596],[-2.23781,53.48588],[-2.23775,53.48586],[-2.23772,53.48584],[-2.23769,53.48584],[-2.23768,53.48583],[-2.23729,53.48569],[-2.23722,53.48568],[-2.23669,53.48595],[-2.23667,53.48595],[-2.23664,53.48597],[-2.2366,53.48599],[-2.23657,53.486],[-2.23646,53.48606],[-2.23627,53.48617],[-2.23619,53.48623],[-2.23617,53.48622],[-2.23613,53.48621],[-2.2361,53.4862],[-2.23606,53.48618],[-2.23603,53.48621],[-2.23602,53.48621],[-2.23597,53.4862],[-2.23589,53.48618],[-2.23584,53.48617],[-2.23582,53.48619],[-2.23578,53.48621],[-2.23576,53.48622],[-2.23574,53.48623],[-2.23573,53.48624],[-2.2357,53.48625],[-2.23568,53.48626],[-2.23563,53.48629],[-2.23561,53.48624],[-2.23549,53.48614],[-2.23503,53.48591],[-2.23472,53.48574],[-2.23468,53.48572],[-2.23465,53.4857],[-2.23443,53.48559],[-2.23416,53.48546],[-2.23414,53.48545],[-2.23411,53.48543],[-2.23407,53.48542],[-2.23406,53.48541],[-2.23372,53.48524],[-2.23312,53.48495],[-2.23305,53.48493],[-2.23297,53.48494],[-2.23292,53.48495],[-2.23289,53.48502],[-2.23286,53.48505],[-2.23277,53.48512],[-2.23274,53.48511],[-2.2327,53.48509],[-2.23267,53.48507],[-2.23264,53.48506],[-2.23272,53.48502],[-2.2327,53.48501],[-2.23267,53.48499],[-2.23263,53.48496],[-2.2326,53.48495],[-2.23257,53.48492],[-2.23253,53.4849],[-2.23249,53.48487],[-2.23194,53.48512]]},"piccadilly":{"office":"manchester","label":"Manchester Piccadilly","min":15,"coords":[[-2.23081,53.47738],[-2.23079,53.47742],[-2.23069,53.47757],[-2.23092,53.47765],[-2.23101,53.47768],[-2.23125,53.47777],[-2.2314,53.47781],[-2.2314,53.47781],[-2.23156,53.47787],[-2.23165,53.4779],[-2.23172,53.47794],[-2.23174,53.47795],[-2.23178,53.47799],[-2.23181,53.47806],[-2.23183,53.47815],[-2.23185,53.47824],[-2.23186,53.47833],[-2.23193,53.47844],[-2.23197,53.4785],[-2.23206,53.47856],[-2.23221,53.47866],[-2.2323,53.4787],[-2.23241,53.47879],[-2.23247,53.47885],[-2.23251,53.4789],[-2.23253,53.47894],[-2.23256,53.47898],[-2.23257,53.479],[-2.2326,53.47904],[-2.23263,53.47907],[-2.23263,53.47908],[-2.23264,53.47909],[-2.23271,53.47917],[-2.23307,53.47962],[-2.23309,53.47963],[-2.2331,53.47966],[-2.23311,53.47966],[-2.23326,53.4798],[-2.23344,53.47998],[-2.23346,53.48],[-2.23347,53.48001],[-2.23348,53.48002],[-2.2335,53.48005],[-2.23383,53.48035],[-2.23405,53.48056],[-2.23419,53.48067],[-2.23426,53.48073],[-2.23427,53.48073],[-2.23431,53.48076],[-2.23429,53.48078],[-2.234,53.48101],[-2.23396,53.48103],[-2.23403,53.48109],[-2.23408,53.48111],[-2.23406,53.48113],[-2.23386,53.48126],[-2.23384,53.48128],[-2.23382,53.4813],[-2.23362,53.48144],[-2.23369,53.48147],[-2.23408,53.48167],[-2.2341,53.48168],[-2.23412,53.48169],[-2.23457,53.48191],[-2.23457,53.48191],[-2.23454,53.48194],[-2.23449,53.48197],[-2.23448,53.48198],[-2.23448,53.48199],[-2.23448,53.48201],[-2.2345,53.48201],[-2.23452,53.48203],[-2.23458,53.48206],[-2.23459,53.48207],[-2.234,53.4825],[-2.23397,53.48252],[-2.23395,53.48254],[-2.23384,53.48261],[-2.23376,53.48266],[-2.23374,53.48268],[-2.23367,53.48273],[-2.23334,53.48296],[-2.23334,53.48296],[-2.23333,53.48297],[-2.23331,53.48298],[-2.2333,53.48299],[-2.23278,53.48336],[-2.23278,53.48336],[-2.23277,53.48337],[-2.23276,53.48338],[-2.23275,53.48338],[-2.23223,53.48378],[-2.23222,53.48379],[-2.23221,53.48379],[-2.23218,53.48382],[-2.23217,53.48382],[-2.23184,53.48406],[-2.23183,53.48407],[-2.23181,53.48409],[-2.23187,53.48412],[-2.23222,53.48431],[-2.23225,53.48433],[-2.23228,53.48434],[-2.23254,53.48448],[-2.23262,53.48453],[-2.23259,53.48455],[-2.23255,53.48457],[-2.2325,53.48461],[-2.23247,53.48463],[-2.23243,53.48465],[-2.2324,53.48467],[-2.23237,53.48469],[-2.23247,53.48474],[-2.23253,53.48478],[-2.23255,53.4848],[-2.23255,53.48482],[-2.23255,53.48484],[-2.23249,53.48487],[-2.23194,53.48512]]},"sheffield_stn":{"office":"sheffield","label":"Sheffield station","min":20,"coords":[[-1.4621,53.37813],[-1.46208,53.37813],[-1.46208,53.37815],[-1.46214,53.37815],[-1.46213,53.37821],[-1.46269,53.37823],[-1.46276,53.37824],[-1.46276,53.37818],[-1.46283,53.37819],[-1.46288,53.37816],[-1.46297,53.37817],[-1.46317,53.37817],[-1.46324,53.37817],[-1.46323,53.37824],[-1.4633,53.37823],[-1.46341,53.37822],[-1.46351,53.3782],[-1.46359,53.37818],[-1.46368,53.37816],[-1.46376,53.37813],[-1.46383,53.37811],[-1.4639,53.37808],[-1.46397,53.37805],[-1.46403,53.37802],[-1.46409,53.37799],[-1.46415,53.37795],[-1.46419,53.37791],[-1.46434,53.37778],[-1.46437,53.3778],[-1.4644,53.37781],[-1.46451,53.37762],[-1.46459,53.37752],[-1.4646,53.37741],[-1.46461,53.37735],[-1.46463,53.37729],[-1.46467,53.37713],[-1.46469,53.37707],[-1.46471,53.37704],[-1.46475,53.37701],[-1.46476,53.377],[-1.46481,53.377],[-1.46486,53.377],[-1.46493,53.377],[-1.46496,53.377],[-1.46497,53.37694],[-1.46501,53.37694],[-1.46504,53.37693],[-1.46507,53.37692],[-1.46514,53.3769],[-1.46516,53.37691],[-1.46519,53.37693],[-1.46525,53.37696],[-1.46532,53.37691],[-1.46539,53.37688],[-1.46557,53.3768],[-1.46558,53.37679],[-1.46559,53.37678],[-1.46575,53.37669],[-1.46588,53.3766],[-1.46597,53.37651],[-1.46611,53.37638],[-1.46624,53.37625],[-1.46634,53.37615],[-1.46638,53.3761],[-1.4664,53.37608],[-1.46659,53.37588],[-1.46674,53.37572],[-1.46679,53.37566],[-1.46683,53.37563],[-1.46687,53.37559],[-1.46696,53.37549],[-1.46711,53.37534],[-1.46725,53.37519],[-1.46731,53.37515],[-1.46737,53.37513],[-1.46746,53.37512],[-1.46746,53.37511],[-1.46746,53.37509],[-1.46745,53.37507],[-1.46745,53.37505],[-1.46745,53.37504],[-1.46746,53.37502],[-1.46749,53.37498],[-1.46752,53.37495],[-1.46752,53.37491],[-1.46751,53.37487],[-1.46756,53.37474],[-1.46761,53.37464],[-1.46762,53.37462],[-1.46764,53.37459],[-1.46769,53.37449],[-1.46771,53.37446],[-1.46772,53.37444],[-1.46774,53.37441],[-1.4678,53.37428],[-1.46783,53.37426],[-1.46784,53.37426],[-1.46785,53.37424],[-1.46786,53.37421],[-1.46787,53.37416],[-1.46788,53.37415],[-1.46786,53.37414],[-1.46787,53.37413],[-1.46798,53.37391],[-1.468,53.37387],[-1.46799,53.37387],[-1.46794,53.37386],[-1.46796,53.37383],[-1.468,53.37379],[-1.46804,53.37376],[-1.46805,53.37372],[-1.46806,53.37369],[-1.46807,53.37361],[-1.46807,53.37355],[-1.46808,53.3735],[-1.46808,53.37348],[-1.46807,53.37343],[-1.4681,53.37339],[-1.4681,53.37335],[-1.46809,53.37332],[-1.46808,53.37326],[-1.46808,53.37324],[-1.46809,53.37319],[-1.46812,53.37307],[-1.46818,53.37284],[-1.46822,53.37268],[-1.46826,53.37254],[-1.46829,53.37241],[-1.4683,53.37236],[-1.46833,53.3722],[-1.46943,53.37207],[-1.46956,53.37206],[-1.46963,53.37205],[-1.47001,53.37201],[-1.47026,53.37197],[-1.47053,53.37195],[-1.47095,53.3719],[-1.471,53.37189],[-1.47124,53.37187],[-1.47129,53.37186],[-1.47202,53.37177],[-1.4723,53.37174],[-1.47244,53.37173],[-1.4725,53.37173],[-1.47263,53.37176],[-1.47262,53.37172],[-1.47261,53.37169],[-1.4726,53.37165],[-1.47258,53.37156],[-1.47314,53.37149],[-1.47433,53.37134],[-1.47521,53.37124],[-1.47532,53.37122],[-1.47543,53.3712],[-1.47552,53.37116],[-1.4756,53.37112],[-1.47567,53.37107],[-1.47615,53.37062],[-1.47621,53.37065]]}},"min":"منٹ پیدل"}</script>
+</section>
+<div class="bend" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 44 H560 L600 16 L640 44 H1200" stroke="var(--cyan)" stroke-width="6" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="sec__h">اپنی صورتحال کے مطابق قیمت معلوم کریں</h2>
+      <p class="sec__lead">ہر معاملے کی فیس مختلف ہوتی ہے۔ ہمیں بتائیں آپ کو کیا چاہیے، ہم آپ کی صورتحال کے مطابق قیمت بتائیں گے۔ پہلی مشاورت مفت ہے۔</p>
+    </div>
+    <form class="form" id="enquiry" novalidate data-to="info@medlocklaw.co.uk">
+      <label class="field"><span>نام</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>فون</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="field"><span>ای میل (اختیاری)</span><input name="email" type="email" autocomplete="email"></label>
+      <label class="field"><span>دفتر</span><select name="office">
+        <option>مانچسٹر</option><option>شیفیلڈ</option></select></label>
+      <label class="field"><span>کال کے لیے زبان</span><select name="language">
+        <option>English</option><option>普通話 Mandarin</option><option>廣東話 Cantonese</option><option>اردو Urdu</option><option>ਪੰਜਾਬੀ Punjabi</option></select></label>
+      <label class="field field--wide"><span>آپ کو کس معاملے میں مدد چاہیے؟</span><textarea name="msg" rows="4" required></textarea></label>
+      <p class="form__err" id="form-err" role="alert" hidden>براہِ کرم اپنا نام، فون نمبر اور مختصر پیغام لکھیں۔</p>
+      <button class="btn" type="submit">میری ای میل ایپ میں کھولیں</button>
+      <p class="form__small">اس ویب سائٹ پر کچھ محفوظ نہیں ہوتا: بٹن info@medlocklaw.co.uk کے لیے آپ کے جوابات سمیت ایک ای میل کھولتا ہے۔</p>
+    </form>
+  </div>
+</section>
+</main>
+<script src="../assets/map.js?v=13" defer></script>
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <img class="mark" src="../assets/img/mark.png" alt="" width="120" height="120">
+      <p><strong>Medlock Solicitors Ltd</strong><br>مانچسٹر اور شیفیلڈ میں ایک کثیر لسانی قانونی فرم۔ سالیسیٹرز ریگولیشن اتھارٹی (SRA) کے زیرِ نگرانی۔</p>
+    </div>
+    <div>
+      <h2 class="ftr__h">مانچسٹر</h2>
+      <p><bdi dir="ltr">3-6 Oldham Road</bdi><br><bdi dir="ltr">Manchester M4 5DB</bdi><br><a href="tel:+441615051878"><bdi dir="ltr">(0161) 505 1878</bdi></a></p>
+    </div>
+    <div>
+      <h2 class="ftr__h">شیفیلڈ</h2>
+      <p><bdi dir="ltr">Unit 2, The Forge, Denby St</bdi><br><bdi dir="ltr">Highfield, Sheffield S2 4QH</bdi><br><a href="tel:+441143035478"><bdi dir="ltr">(0114) 303 5478</bdi></a></p>
+    </div>
+    <div>
+      <h2 class="ftr__h">مزید</h2>
+      <p><a href="mailto:info@medlocklaw.co.uk">info@medlocklaw.co.uk</a><br>
+      <a href="../ur/fees.html">فیس اور قیمتوں کی معلومات</a><br>
+      <a href="https://www.medlocklaw.co.uk/complaints-procedure/">شکایات کا طریقۂ کار</a><br>
+      <a href="../ur/privacy.html">رازداری کا نوٹس</a><br>
+      <a href="https://www.sra.org.uk/consumers/register/">SRA رجسٹر</a></p>
+      <nav class="langs" aria-label="Language"><a href="../" hreflang="en-GB" lang="en-GB" title="English">EN</a><a href="../zh/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="../sc/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a><a href="../ur/" hreflang="ur" lang="ur" aria-current="true" title="اردو">اردو</a><a href="../pa/" hreflang="pa" lang="pa" title="ਪੰਜਾਬੀ">ਪੰਜਾਬੀ</a></nav>
+    </div>
+  </div>
+  <div class="wrap ftr__base">
+    <span>UX CIRCLES کا غیر سرکاری تصوراتی ری ڈیزائن</span>
+    <a href="https://ux-circles.com/professionals">ux-circles.com ↗</a>
+  </div>
+</footer>
+<nav class="mbar" aria-label="فوری اقدامات">
+  <a href="tel:+441615051878"><b>کال</b> مانچسٹر</a>
+  <a href="tel:+441143035478"><b>کال</b> شیفیلڈ</a>
+  <a class="mbar__q" href="../ur/#contact"><b>قیمت</b></a>
+</nav>
+<script src="../assets/app.js?v=13" defer></script>
+</body>
+</html>

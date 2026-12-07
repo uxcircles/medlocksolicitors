@@ -2,14 +2,16 @@
 
 UX CIRCLES 為 [Medlock Solicitors](https://www.medlocklaw.co.uk/)（曼徹斯特及謝菲爾德）製作的**非官方**重新設計概念。每頁頂部都有概念標示，並設定 `noindex` 及 `robots.txt`，不會與官方網站競爭搜尋排名。
 
-- 英文：`/`　繁體中文（香港用語）：`/zh/`　簡體中文：`/sc/`
+- 英文：`/`　繁體中文（香港用語）：`/zh/`　簡體中文：`/sc/`　烏爾都語（由右至左）：`/ur/`　旁遮普語（Gurmukhi 字母）：`/pa/`
+- 五種語言跟官方網站一樣，但每種語言都有自己的網址和 `hreflang`，搜尋引擎可以收錄。官方網站是用表單和 cookie 切換語言，同一個網址只會被收錄成英文版。
 - 頁面：首頁（收費計算機、服務範疇、團隊、Google 評價、兩間辦公室地圖、查詢表格）、`fees.html` 收費表、`privacy.html` 私隱聲明草稿、`404.html`
 
 ## 如何修改
 
 1. 文字、收費、團隊資料都在 `_build/pages.py`，以 `L(英文, 繁體, 簡體)` 並列；簡體未填時由繁體自動轉換（需要 `pip install opencc-python-reimplemented`）。
+   烏爾都語和旁遮普語的譯文放在 `_build/i18n/source.py`，以英文原文作為鍵值；改完先執行 `python3 _build/i18n/source.py`。重建時如果有未翻譯的字串，會列在 `_build/i18n/missing-<lang>.txt`。
 2. 重建：`python3 _build/pages.py`
-3. 改動中文字後重新子集化字型：`python3 _build/fonts.py`
+3. 改動中文、烏爾都語或旁遮普語文字後，重新子集化字型：`python3 _build/fonts.py`
 4. 修改 CSS／JS 後，把 `pages.py` 頂部的 `V` 加一，避免手機讀取舊檔。
 
 計算邏輯在 `assets/app.js`（律師費分級、印花稅），地圖在 `assets/map.js`（顏色在頂部的 `C` 物件），步行路線在 `_build/routes.json`（OpenStreetMap routed-foot）。
@@ -37,6 +39,7 @@ UX CIRCLES 為 [Medlock Solicitors](https://www.medlocklaw.co.uk/)（曼徹斯�
 - **地圖**：曼徹斯特辦公室用 Google 地圖連結上的座標；謝菲爾德辦公室用 S2 4QH 郵編中心點，需要確認準確位置。步行時間：Shudehill 9 分鐘、Victoria 14 分鐘、Piccadilly 15 分鐘、Sheffield station 20 分鐘（OSRM routed-foot）。
 - **私隱聲明**：現有網站上的是產生器範本（提到廣告夥伴、美國 CCPA，網域寫成 medlocksolicitors.co.uk），這裏寫了一份草稿，需要律師行審閱。
 - **SRA 號碼**：官方網站只嵌入 SRA 數碼徽章，沒有寫出號碼，所以頁尾只連到 SRA 名冊。
-- **語言**：官方網站另有烏爾都語（اردو）及旁遮普語（ਪੰਜਾਬੀ）版本，下一步可以加 `/ur/`（RTL）及 `/pa/`。查詢表格已讓客戶選擇這兩種語言。
+- **烏爾都語及旁遮普語**：譯文是 UX CIRCLES 草擬的初稿，**必須由律師行的母語同事校對**後才能使用。烏爾都語標題用 Noto Nastaliq Urdu，內文用 Noto Naskh Arabic；旁遮普語用 Noto Sans Gurmukhi（與官方網站一樣用 Gurmukhi 字母，不是 Shahmukhi）。Google 評價、地址、人名保持英文原文。
+- **官方網站語言版本的問題**（2026-12-07 檢查）：沒有 `hreflang`、沒有分語言的網址（`/zh-hant/` 回傳 404）；收費頁在所有語言下都是英文；烏爾都語版把選單的「Home」譯成 گھر（房子）；旁遮普語版把口號的「Shelter」音譯成 ਸ਼ੈਲਟਰ；簡體版的麵包屑導覽出現繁體「首頁」。
 
 表格不會儲存任何資料，只會開啟一封寄往 info@medlocklaw.co.uk 的電郵。

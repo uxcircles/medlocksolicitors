@@ -5,10 +5,11 @@ import json, os, html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "11"  # cache-bust: bump on every CSS/JS change
-LANGS = ["en", "zh", "sc"]
-PREFIX = {"en": "", "zh": "zh/", "sc": "sc/"}
-HTML_LANG = {"en": "en-GB", "zh": "zh-Hant-HK", "sc": "zh-Hans"}
+V = "13"  # cache-bust: bump on every CSS/JS change
+LANGS = ["en", "zh", "sc", "ur", "pa"]
+PREFIX = {"en": "", "zh": "zh/", "sc": "sc/", "ur": "ur/", "pa": "pa/"}
+HTML_LANG = {"en": "en-GB", "zh": "zh-Hant-HK", "sc": "zh-Hans", "ur": "ur", "pa": "pa"}
+RTL = {"ur"}
 
 try:
     import opencc
@@ -27,7 +28,17 @@ def sc_of(zh):
     return _t2s(s)
 
 LANG = "en"
-def L(en, zh, sc=None):
+# Urdu and Punjabi (Gurmukhi): translations keyed by the English text, in _build/i18n/<lang>.json
+TR = {l: json.loads((Path(__file__).resolve().parent / f"i18n/{l}.json").read_text()) for l in ("ur", "pa")}
+MISSING = {"ur": set(), "pa": set()}
+
+def L(en, zh, sc=None, key=None):
+    if LANG in TR:
+        k = key or en
+        if k not in TR[LANG]:
+            MISSING[LANG].add(k)
+            return en
+        return TR[LANG][k]
     if LANG == "en":
         return en
     if LANG == "zh":
@@ -183,9 +194,9 @@ def fmt(n):
 
 def head(page, title, desc, root, extra=""):
     alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="https://uxcircles.github.io/medlocksolicitors/{PREFIX[l]}{page}">' for l in LANGS)
-    cjk = "" if LANG == "en" else f'<link rel="stylesheet" href="{root}assets/fonts/cjk-{LANG}.css?v={V}">'
+    cjk = "" if LANG == "en" else f'<link rel="stylesheet" href="{root}assets/fonts/script-{LANG}.css?v={V}">'
     return f'''<!DOCTYPE html>
-<html lang="{HTML_LANG[LANG]}">
+<html lang="{HTML_LANG[LANG]}" dir="{'rtl' if LANG in RTL else 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -206,14 +217,14 @@ def head(page, title, desc, root, extra=""):
 <div class="concept">
   <div class="wrap concept__in">
     <span class="concept__tag">Concept / 概念</span>
-    <span class="concept__txt" lang="en"><span class="c-long">Redesign concept. </span>Not the <a href="{OFFICIAL}">official<span class="c-long"> Medlock Solicitors</span> website</a>.</span>
-    <a class="concept__by" lang="en" href="{UXC}"><span class="c-long">Designed by </span>UX CIRCLES ↗</a>
+    <span class="concept__txt" lang="en" dir="ltr"><span class="c-long">Redesign concept. </span>Not the <a href="{OFFICIAL}">official<span class="c-long"> Medlock Solicitors</span> website</a>.</span>
+    <a class="concept__by" lang="en" dir="ltr" href="{UXC}"><span class="c-long">Designed by </span>UX CIRCLES ↗</a>
   </div>
 </div>'''
 
 def langswitch(page, root):
-    names = {"en": "EN", "zh": "繁", "sc": "简"}
-    full = {"en": "English", "zh": "繁體中文", "sc": "简体中文"}
+    names = {"en": "EN", "zh": "繁", "sc": "简", "ur": "اردو", "pa": "ਪੰਜਾਬੀ"}
+    full = {"en": "English", "zh": "繁體中文", "sc": "简体中文", "ur": "اردو", "pa": "ਪੰਜਾਬੀ"}
     out = []
     for l in LANGS:
         cur = ' aria-current="true"' if l == LANG else ""
@@ -232,13 +243,13 @@ def header(page, root):
   <div class="wrap hdr__in">
     <a class="brand" href="{home}" aria-label="Medlock Solicitors, {L('home', '首頁', '首页')}">
       <img src="{root}assets/img/logo.png" alt="Medlock Solicitors" width="200" height="60">
-      {'' if LANG == 'en' else '<span class="brand__zh">曼城律師樓</span>' if LANG == 'zh' else '<span class="brand__zh">曼城律师楼</span>'}
+      {'<span class="brand__zh">曼城律師樓</span>' if LANG == 'zh' else '<span class="brand__zh">曼城律师楼</span>' if LANG == 'sc' else ''}
     </a>
     <nav class="nav" id="nav" aria-label="{L('Main', '主選單', '主菜单')}">
       {links}
       {langswitch(page, root)}
     </nav>
-    <a class="hdr__call" href="tel:{TEL_M[1]}"><span class="hdr__call-l">{L("Manchester", "曼徹斯特", "曼彻斯特")}</span> {TEL_M[0]}</a>
+    <a class="hdr__call" href="tel:{TEL_M[1]}"><span class="hdr__call-l">{L("Manchester", "曼徹斯特", "曼彻斯特")}</span> <bdi dir="ltr">{TEL_M[0]}</bdi></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">{L("Menu", "選單", "菜单")}</span></button>
   </div>
 </header>'''
@@ -253,11 +264,11 @@ def footer(page, root):
     </div>
     <div>
       <h2 class="ftr__h">{L("Manchester", "曼徹斯特", "曼彻斯特")}</h2>
-      <p>3-6 Oldham Road<br>Manchester M4 5DB<br><a href="tel:{TEL_M[1]}">{TEL_M[0]}</a></p>
+      <p><bdi dir="ltr">3-6 Oldham Road</bdi><br><bdi dir="ltr">Manchester M4 5DB</bdi><br><a href="tel:{TEL_M[1]}"><bdi dir="ltr">{TEL_M[0]}</bdi></a></p>
     </div>
     <div>
       <h2 class="ftr__h">{L("Sheffield", "謝菲爾德", "谢菲尔德")}</h2>
-      <p>Unit 2, The Forge, Denby St<br>Highfield, Sheffield S2 4QH<br><a href="tel:{TEL_S[1]}">{TEL_S[0]}</a></p>
+      <p><bdi dir="ltr">Unit 2, The Forge, Denby St</bdi><br><bdi dir="ltr">Highfield, Sheffield S2 4QH</bdi><br><a href="tel:{TEL_S[1]}"><bdi dir="ltr">{TEL_S[0]}</bdi></a></p>
     </div>
     <div>
       <h2 class="ftr__h">{L("More", "更多", "更多")}</h2>
@@ -371,7 +382,7 @@ def tool():
   <p class="tool__foot">{L("Fees “from”, as published by Medlock Solicitors. Disbursements such as Land Registry, searches and Home Office fees are extra. Stamp Duty is an estimate for England (rates from 1 April 2025), not advice; check it on",
      "以上為 Medlock Solicitors 公佈的起價。土地註冊處、查冊及內政部等雜費另計。印花稅只為英格蘭的估算（2025 年 4 月 1 日起稅率），並非法律意見，請以",
      "以上为 Medlock Solicitors 公布的起价。土地注册处、查册及内政部等杂费另计。印花税仅为英格兰的估算（2025 年 4 月 1 日起税率），并非法律意见，请以")}
-     <a href="https://www.tax.service.gov.uk/calculate-stamp-duty-land-tax/">{L("HMRC's calculator", "HMRC 計算機", "HMRC 计算器")}</a>{L("", " 為準。", " 为准。")}</p>
+     <a href="https://www.tax.service.gov.uk/calculate-stamp-duty-land-tax/">{L("HMRC's calculator", "HMRC 計算機", "HMRC 计算器")}</a>{L("", " 為準。", " 为准。", key="@hmrc_tail")}</p>
   <script type="application/json" id="i18n">{json.dumps(i18n, ensure_ascii=False)}</script>
 </div>'''
 
@@ -394,9 +405,9 @@ def page_home():
         "Medlock Solicitors 公开列出收费。您可以先在这里计算买卖房产或签证申请的律师费，再与我们在曼彻斯特或谢菲尔德的多语言团队沟通。")}</p>
     {tool()}
     <div class="hero__calls">
-      <a href="tel:{TEL_M[1]}"><span>{L("Manchester", "曼徹斯特", "曼彻斯特")}</span><b class="num">{TEL_M[0]}</b></a>
-      <a href="tel:{TEL_S[1]}"><span>{L("Sheffield", "謝菲爾德", "谢菲尔德")}</span><b class="num">{TEL_S[0]}</b></a>
-      <a href="mailto:{EMAIL}"><span>{L("Email", "電郵", "邮箱")}</span><b>{EMAIL}</b></a>
+      <a href="tel:{TEL_M[1]}"><span>{L("Manchester", "曼徹斯特", "曼彻斯特")}</span><b class="num"><bdi dir="ltr">{TEL_M[0]}</bdi></b></a>
+      <a href="tel:{TEL_S[1]}"><span>{L("Sheffield", "謝菲爾德", "谢菲尔德")}</span><b class="num"><bdi dir="ltr">{TEL_S[0]}</bdi></b></a>
+      <a href="mailto:{EMAIL}"><span>{L("Email", "電郵", "邮箱")}</span><b><bdi dir="ltr">{EMAIL}</bdi></b></a>
     </div>
   </div>
 </section>''')
@@ -440,18 +451,18 @@ def page_home():
         "我们的团队在英国，以及东亚和东南亚的新兴市场积累了多年法律经验。")}</p>
     <ul class="people">{''.join(pcards)}</ul>
     <ul class="roster">{rows}</ul>
-    <p class="roster__more">{L("Supported by paralegals and legal assistants", "協助案件的律師助理：", "协助案件的律师助理：")}{L(": ", "", "")}<span lang="en">{", ".join(SUPPORT)}</span></p>
+    <p class="roster__more">{L("Supported by paralegals and legal assistants", "協助案件的律師助理：", "协助案件的律师助理：")}{L(": ", "", "", key="@colon")}<bdi lang="en" dir="ltr">{", ".join(SUPPORT)}</bdi></p>
   </div>
 </section>''')
     h.append(divider())
     # reviews
     tag = {"conveyancing": L("Conveyancing", "物業轉讓", "房产过户"), "immigration": L("Immigration", "移民", "移民"), "business": L("Business", "商業", "商业")}
-    rv = "".join(f'''<figure class="rev"><span class="rev__tag">{tag[t]}</span><blockquote lang="en">“{esc(q)}”</blockquote>
+    rv = "".join(f'''<figure class="rev"><span class="rev__tag">{tag[t]}</span><blockquote lang="en" dir="ltr">“{esc(q)}”</blockquote>
       <figcaption><span lang="en">{esc(n)}</span>, <time datetime="{d}">{d[8:]}/{d[5:7]}/{d[:4]}</time></figcaption></figure>''' for q, n, d, t in REVIEWS)
     h.append(f'''<section class="sec sec--wash" id="reviews">
   <div class="wrap">
     <h2 class="sec__h">{L("What clients wrote on Google", "客戶在 Google 寫下的評價", "客户在 Google 写下的评价")}</h2>
-    {'' if LANG == 'en' else f'<p class="sec__lead">{L("", "評價以英文原文刊出。", "评价以英文原文刊出。")}</p>'}
+    {'' if LANG == 'en' else f'<p class="sec__lead">{L("", "評價以英文原文刊出。", "评价以英文原文刊出。", key="@reviews_en")}</p>'}
     <div class="revs">{rv}</div>
     <p class="revs__src"><a href="https://www.google.com/maps/place/Medlock+Solicitors/@53.484996,-2.2342569,17z/data=!4m7!3m6!1s0x0:0x665869a6dcf3b9ec!8m2!3d53.484996!4d-2.2320682!9m1!1b1?hl=en-GB">{L("Read all reviews on Google Maps", "在 Google 地圖查看全部評價", "在 Google 地图查看全部评价")} ↗</a></p>
   </div>
@@ -474,16 +485,16 @@ def page_home():
       <div class="offices__cards">
         <button class="office" type="button" data-office="manchester" aria-pressed="true">
           <span class="office__city">{L("Manchester", "曼徹斯特", "曼彻斯特")}</span>
-          <span class="office__addr">3-6 Oldham Road, Ancoats<br>Manchester M4 5DB</span>
+          <span class="office__addr"><bdi dir="ltr">3-6 Oldham Road, Ancoats</bdi><br><bdi dir="ltr">Manchester M4 5DB</bdi></span>
           <ul class="walk">{walk("shudehill")}{walk("victoria")}{walk("piccadilly")}</ul>
         </button>
         {ribbon("offices__link", "M300 0 L300 120 C300 170 360 170 360 220 L360 260 C360 310 300 310 300 360 L300 600", 26)}
         <button class="office" type="button" data-office="sheffield" aria-pressed="false">
           <span class="office__city">{L("Sheffield", "謝菲爾德", "谢菲尔德")}</span>
-          <span class="office__addr">Unit 2, The Forge, Denby St<br>Highfield, Sheffield S2 4QH</span>
+          <span class="office__addr"><bdi dir="ltr">Unit 2, The Forge, Denby St</bdi><br><bdi dir="ltr">Highfield, Sheffield S2 4QH</bdi></span>
           <ul class="walk">{walk("sheffield_stn")}</ul>
         </button>
-        <p class="offices__tel"><a href="tel:{TEL_M[1]}">{L("Manchester", "曼徹斯特", "曼彻斯特")} <span class="num">{TEL_M[0]}</span></a><a href="tel:{TEL_S[1]}">{L("Sheffield", "謝菲爾德", "谢菲尔德")} <span class="num">{TEL_S[0]}</span></a></p>
+        <p class="offices__tel"><a href="tel:{TEL_M[1]}">{L("Manchester", "曼徹斯特", "曼彻斯特")} <span class="num"><bdi dir="ltr">{TEL_M[0]}</bdi></span></a><a href="tel:{TEL_S[1]}">{L("Sheffield", "謝菲爾德", "谢菲尔德")} <span class="num"><bdi dir="ltr">{TEL_S[0]}</bdi></span></a></p>
       </div>
       <div class="map" id="map" role="region" aria-label="{L('Map of both offices with walking routes', '兩間辦公室及步行路線地圖', '两个办公室及步行路线地图')}">
         <img class="map__fallback" src="{root}assets/img/map-sketch.svg" alt="" width="800" height="600">
@@ -563,9 +574,9 @@ def page_fees():
     <h3 class="sec__h3">{L("Commercial sale or purchase", "商業物業買賣", "商业地产买卖")}</h3>
     <table class="fees"><thead><tr><th scope="col">{th_price}</th><th scope="col">{th_fee}</th></tr></thead><tbody>{band_rows(COM_BANDS, True)}</tbody></table>
     <table class="fees"><tbody>
-      <tr><td>{L("Licence to assign", "轉讓許可", "转让许可")}</td><td class="num">{L("from", "", "")} £1,000 + VAT{L("", " 起", " 起")}</td></tr>
-      <tr><td>{L("Rent deposit deed", "租金按金契據", "租金押金契据")}</td><td class="num">{L("from", "", "")} £500 + VAT{L("", " 起", " 起")}</td></tr>
-      <tr><td>{L("Commercial lease", "商業租約", "商业租约")}</td><td class="num">{L("from", "", "")} £1,200 + VAT{L("", " 起", " 起")}</td></tr>
+      <tr><td>{L("Licence to assign", "轉讓許可", "转让许可")}</td><td class="num">{L("from", "", "", key="@from_pre")} £1,000 + VAT{L("", " 起", " 起", key="@from_post")}</td></tr>
+      <tr><td>{L("Rent deposit deed", "租金按金契據", "租金押金契据")}</td><td class="num">{L("from", "", "", key="@from_pre")} £500 + VAT{L("", " 起", " 起", key="@from_post")}</td></tr>
+      <tr><td>{L("Commercial lease", "商業租約", "商业租约")}</td><td class="num">{L("from", "", "", key="@from_pre")} £1,200 + VAT{L("", " 起", " 起", key="@from_post")}</td></tr>
     </tbody></table>
     <p class="fees__rev">{L("Conveyancing fees last revised by the firm on 8 October 2026.", "物業轉讓收費最後更新：2026 年 10 月 8 日。", "房产过户收费最后更新：2026 年 10 月 8 日。")}</p>
 
@@ -637,6 +648,10 @@ def main():
     LANG = "en"
     (ROOT / "404.html").write_text(page_404())
     print("built", [PREFIX[l] or "/" for l in LANGS])
+    for l, m in MISSING.items():
+        if m:
+            print(f"MISSING {l}: {len(m)}")
+            (ROOT / f"_build/i18n/missing-{l}.txt").write_text("\n".join(sorted(m)))
 
 if __name__ == "__main__":
     main()
