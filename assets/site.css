@@ -295,9 +295,18 @@ p{margin:0 0 1em}
   .mbar b{font-size:15px}
   .mbar__q{background:var(--cyan);color:#06222c!important}
   body.menu-open .mbar{display:none}
-  .concept__by{margin-left:0}
+}
+@media (max-width:640px){
+  .concept{font-size:12px}
+  .concept__in{flex-wrap:nowrap;gap:8px;padding:7px 0;white-space:nowrap}
+  .concept .c-long{display:none}
+  .concept__tag{font-size:11px;padding:2px 6px}
+  .concept__txt{overflow:hidden;text-overflow:ellipsis;min-width:0}
 }
 @media (max-width:360px){
+  .concept{font-size:11px}
+  .concept__in{gap:6px}
+  .concept__tag{font-size:10px;padding:1px 5px}
   .wrap{width:calc(100% - 28px)}
   .seg span{padding:0 12px}
   .tool__tabs button{font-size:13px}
